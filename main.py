@@ -19,6 +19,19 @@ Revision: ranking weights distinct wallets first,
 so one whale cannot fake a crowd on its own.
 """
 
+# Field notes from tuning this replay bot by hand:
+# distinct wallets matter more than raw trade count,
+# because one loud wallet can fake a crowd alone.
+# Buy flow must dwarf sell flow before any entry,
+# and the curve needs room above the ticket size.
+# A climb that is too small proves nothing yet;
+# a climb that is too steep leaves only exit doors.
+# Seats are capped so one bad hour cannot fill
+# the whole book with correlated curve risk.
+# Exits never wait for a better story: profit,
+# loss, age, crowd reversal, or completion.
+# Late relaxation exists for idle cash only,
+# never as an excuse to chase vertical candles.
 import json
 import sys
 from collections import deque
